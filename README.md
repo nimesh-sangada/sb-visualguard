@@ -1,107 +1,35 @@
-# SB VisualGuard
+# SB VisualGuard V3 — Netlify + Neon
 
-**Catch visual bugs before your clients do.**
+V3 upgrades V2 without replacing its visual design or browser engine. Admins and individual developers can create authorized live-site projects, add a full URL or page path, save page bundles and test selected page/device combinations. Developers see only their own or assigned projects; admins can see all projects, manage individual accounts, assign members and approve evidence. The legacy Reviewer credential is the bootstrap admin. The legacy Developer credential is local-only unless explicitly enabled (not recommended). The PNG comparison service is internal Node.js code, not a paid third-party API.
 
-SB VisualGuard is a multi-project visual regression and responsive-layout testing platform for agencies. It captures real Chromium screenshots of authorized websites, compares them with explicitly approved baselines, adds DOM-backed layout evidence (overlaps, missing required elements, overflow), and runs an auditable review → rerun → promote workflow. The core needs **no paid AI API**.
+## Deploy on the existing Netlify project
 
-> Status: Phase 1 MVP. Runs on your own computer or **entirely on Netlify** (Netlify hosting, Functions, Database and Blobs — no other paid service). See [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md) for what is verified vs pending and [`docs/SECURITY.md`](docs/SECURITY.md) for residual risk.
+1. Back up V2 metadata and source, finish any active capture, and create a development branch. For a preview, use a separate Neon branch/database, different `VG_STORE_NAME` and unique credentials. Do not mix V2 and V3 production writers.
+2. At https://console.neon.tech create a PostgreSQL database. Open the SQL Editor for that database and execute `db/schema.sql`. Copy the connection string from Connect. The serverless Neon driver uses HTTP queries; the runtime must have access to the `vg_records` table.
+3. In Netlify Project configuration > Environment variables, set `DATABASE_URL` to the actual connection string. Mark as secret, available to Functions. Keep `SESSION_SECRET`, `REVIEWER_PASSWORD` and `BROWSER_WS_URL` secret. Rotate previously exposed credentials. `VG_STORE_NAME`, live flags and `ALLOWED_ORIGINS` are nonsecret configuration. `ALLOW_LEGACY_DEVELOPER=false` is recommended. Keep `VG_STORE_NAME=visualguard-v1` for existing production artifacts.
+4. Copy the V3 source into your existing Git checkout, preserving `.git` and private `.env`. Run `npm install`, `npm test`, `npm run build`; commit the generated package-lock.json. Netlify build command `npm run build`, publish `public`, Functions `netlify/functions`, Node 22 (already configured).
+5. Deploy the branch, then merge to main after checks. Sign in with blank email, Admin / Reviewer, your existing `REVIEWER_PASSWORD`. Create individual accounts under Team & access, and log in using email and assigned password. Users should receive strong unique passwords privately. Disabling an account blocks its current sessions on subsequent API calls. Password change/reset UI is not yet implemented. Bootstrap admin remains available.
+6. If upgrading a V2 workspace: before adding any V3 project, user or running a health probe, go to System health > Import previous V2 workspace. It copies existing Blob metadata to an empty Neon namespace and refuses to overwrite existing Neon data. It refuses active V2 jobs. Original PNGs stay in the same private Blob store. No migration is required for a fresh deployment. If you already created V3 records, do not overwrite; plan manual migration on a backup. The original V2 data is not deleted.
+7. Test browser & storage from System health. This verifies a real controlled screenshot and Blob read-back. It is not a verification of provider network isolation. Verify that the authenticated Neon metadata state persists after refresh and deploy.
+8. For real websites: use a trusted isolated remote Chromium CDP provider (`BROWSER_WS_URL`, secure WSS). The browser service must block private/reserved IP addresses, cloud metadata and DNS rebinding independently of app interception. Obtain client authorization; add exact HTTPS origins (including approved CDN/font/script origins) to `ALLOWED_ORIGINS`. Only after network isolation is verified set `LIVE_CAPTURE_ENABLED=true` and `BROWSER_EGRESS_VERIFIED=true`, then redeploy. Do not bypass these flags to allow arbitrary targets. VPN-only sites need an approved private browser worker, not a public workaround.
 
-## What's in the box
+## How users work
 
-```
-apps/web/                 Next.js 16 App Router — UI + API, sessions, RBAC, /setup, Netlify config
-apps/web/netlify/         functions-src/capture-step.mts (Netlify capture function), database/migrations
-apps/worker/              Database-queue drainer, Playwright capture engine, comparison, local worker
-apps/fixtures/            Fictional "Demo Realty" site with variants (dev/test only)
-packages/db/              Drizzle schema, SQL migrations, admin bootstrap, DEMO seed
-packages/contracts/       Zod schemas, enums, permission matrix, readiness policy
-packages/visual-engine/   pixelmatch diff, masks, region clustering, DOM collector & rules
-packages/storage/         Private immutable storage (local folder / Netlify Blobs), signed URLs
-packages/config/          Env validation (local / netlify targets), SSRF URL policy
-docs/                     Architecture, security, deployment, Netlify guide, user guide, test results
-tests/e2e/                Playwright UI tests (desktop + mobile)
-```
+- Admin: Team & access > create Developer account; Projects > New project > authorized real website, production origin, optional UAT origin, page URLs/paths, devices, screenshot mode and masks. Assign developers in the project's Developer access section.
+- Developer: sign in via email/password, create own projects or open assigned ones. Add specific page URLs or paths from the Page library. Save bundles from selected pages. Select one page, multiple pages or a saved bundle, select devices, then choose baseline or comparison. The whole configured website can be covered in separate scopes when there are more than 12 captures.
+- Admin approves selected baseline after inspecting actual screenshots. A baseline is indexed by path and device (including dimensions). Adding a page does not invalidate or overwrite existing baseline entries. For new pages/devices capture and approve baseline first. To compare, all selected combinations must have baselines.
+- Developer performs website changes outside VisualGuard and runs comparison. PNG engine compares actual screenshots, stores difference heatmap and percentage, and adds heuristic DOM findings. Reviewer inspects, assigns and approves intentional changes or requests a fix. Only a reviewer can approve a tested scope. A successful scope is NOT proof of whole-site release readiness. Staging comparison must be followed by production verification before baseline promotion.
 
-## Put it live on Netlify
+## Data model and service decisions
 
-Step-by-step: [`docs/NETLIFY_DEPLOYMENT.md`](docs/NETLIFY_DEPLOYMENT.md). In short: push to GitHub → import in Netlify with package directory `apps/web` → add `APP_ENV`, `APP_SECRET`, `SECURE_COOKIES`, `DEPLOY_TARGET`, `SETUP_TOKEN` → deploy → open `/setup`. Captures run while the run page is open (Netlify Free has no always-on workers).
+Neon stores project/user metadata, permissions, bundles, run results, baseline references, audit records and rate limiting records using a versioned JSONB record table (`vg_records`). This is a deliberate compatibility adapter for bounded internal pilot, not fully normalized relational tables. Each write uses revision compare-and-swap to prevent lost updates. PNG binaries remain in private Netlify Blobs; authenticated API serves them after project access validation. The new `lib/png-service.mjs` wraps the existing PNG diff engine; it runs in the background function without image transfer to another vendor. Browser rendering still requires remote Chromium on Netlify. No paid AI or external PNG service needed. Provider/Netlify/Neon quotas may apply.
 
-## Quick start (your computer)
+## Local tests
 
-Requirements: Node 22 LTS, pnpm 10, PostgreSQL 16+, and either Playwright's Chromium (`pnpm --filter @sbvg/worker exec playwright-core install chromium`) or a system Chrome via `CHROMIUM_EXECUTABLE_PATH`. No Redis or object storage service is needed.
+`npm install` then `npm test` and `npm run build`. For Chromium smoke test, set `CHROME_PATH` if needed and run `npm run test:smoke`. Local `npm run dev` uses files for metadata and artifacts, not Neon; cloud uses Neon and Netlify Blobs. For testing cloud persistence use an isolated Netlify deploy preview and real Neon database. `.env.example` documents variables. No credentials included.
 
-```bash
-pnpm install
-cp .env.example .env            # edit DATABASE_URL / APP_SECRET / SEED_DEMO_PASSWORD
-set -a; . ./.env; set +a        # PowerShell: see docs/DEPLOYMENT.md
-pnpm db:migrate && pnpm db:seed # creates the DEMO org, 5 test accounts, Demo Realty project
+## Known limits
 
-# three terminals:
-pnpm dev:fixtures               # http://127.0.0.1:4400  (fictional site)
-pnpm dev:worker                 # capture worker (polls the database queue; health on :9464)
-pnpm dev:web                    # http://localhost:3000
-```
+Maximum 20 projects, 100 runs, 100 pages per project, 30 bundles per project, 50 users and 12 captures per run; one workspace capture at a time. No automatic splitting, sitemap crawling, password reset UI, separate superadmin tier, or normalized relational schema yet. User-created projects remain owned by that developer until account is disabled; admins can assign additional developers. Account lockout buckets are shared across email logins in this pilot. Full page capture and binary artifacts have bounded sizes. Visual differences are observations, not automatic proof of defects. Some asset origins may require explicit approval.
 
-Sign in with any seeded account and the password from `SEED_DEMO_PASSWORD` (if unset, the seed prints a generated one):
-
-| Account | Project role |
-|---|---|
-| `admin@visualguard.local` | Super Admin + Project Admin |
-| `pm@visualguard.local` | Project Admin / PM (can create projects) |
-| `qa@visualguard.local` | QA / Reviewer |
-| `dev@visualguard.local` | Developer |
-| `viewer@visualguard.local` | Viewer |
-| `outsider@other-agency.local` | Super Admin of a *different* org (tenant-isolation checks) |
-
-## Demo walkthrough (≈5 minutes)
-
-The fixture has switchable variants: `good`, `intentional`, `broken`, `tall`, `unstable`, `failure`.
-
-```bash
-curl -X POST http://127.0.0.1:4400/__fixture/variant -d '{"variant":"good"}'
-```
-
-1. **PM** → Projects → *Demo Realty website* → **Capture baseline** → 3 pages × 3 viewports = 9 captures. Watch live progress.
-2. **QA** → open the run → **Approve baseline** (failed/unstable captures can't be selected) → v1.
-3. Switch the fixture to `broken`. **Developer** → **Run comparison** with a release label.
-4. Results: `/contact-us` Mobile shows *Needs review* + **Critical** "call-cta covers contact-submit" (real hit-test evidence); `/projects` loses its required CTA on every device; desktop home hero changed. Release is **Blocked**.
-5. Open the mobile contact result → side-by-side / slider / diff, region navigation (`[` `]`), blue evidence boxes.
-6. **QA** assigns to the developer and **Request fix**. Developer sees it in the **Review inbox**.
-7. Switch the fixture to `intentional`. Developer → **Rerun all** (new immutable run, same baseline v1). Contact page is clean; homepage banner text changed on all devices.
-8. **QA** → **Approve change** on each homepage result → run becomes **Ready to release** → **Promote** → baseline v2. The previous run stays blocked and intact.
-9. **Report** (print to PDF), **CSV**, or **Share** an expiring read-only link.
-
-All counts, percentages and findings are computed from real captures of the fixture — nothing is hard-coded.
-
-## Scripts
-
-| Command | What it does |
-|---|---|
-| `pnpm test:unit` | Visual engine, SSRF policy, readiness/permissions, storage, redaction |
-| `pnpm test:integration` | Real Chromium against the fixture + full service-level workflow on Postgres (`TEST_DATABASE_URL`, default `visualguard_test`), plus the Netlify path (capture function, Blobs storage contract, serverless Chromium, Netlify migrations, /setup) |
-| `pnpm test:e2e` | Playwright UI tests against a running stack on a **freshly seeded** DB (`pnpm db:reset` first) |
-| `pnpm typecheck` | Strict TypeScript across all packages |
-| `pnpm --filter @sbvg/web build` | Next.js production build (standalone locally; Netlify adapter on Netlify) |
-| `pnpm db:generate` / `db:migrate` / `db:seed` / `db:reset` | Drizzle migrations (also mirrored for Netlify Database), DEMO seed, dev-only reset |
-| `pnpm admin:create` | Create an organization + Super Admin from a terminal (ADMIN_EMAIL, ADMIN_NAME, ADMIN_PASSWORD, ORG_NAME). On Netlify use `/setup` instead |
-
-Integration/E2E in a root container: set `CHROMIUM_NO_SANDBOX=true` (never in production).
-
-## Documentation
-
-- [Implementation plan & phased checklist](docs/IMPLEMENTATION_PLAN.md)
-- [Architecture & decisions](docs/ARCHITECTURE.md)
-- [Security model & residual risk](docs/SECURITY.md)
-- [Running locally and database changes](docs/DEPLOYMENT.md)
-- [Step-by-step: Netlify only (Database + Blobs + Functions)](docs/NETLIFY_DEPLOYMENT.md)
-- [User guide](docs/USER_GUIDE.md)
-- [Test results (executed)](docs/TEST_RESULTS.md)
-
-Screenshots in `docs/screenshots/` were captured by the E2E suite from the running application against the fictional fixture.
-
-## Boundaries
-
-- Captures only explicitly authorized origins; never bypasses login, VPN, WAF or CAPTCHA; never submits forms.
-- Chromium responsive viewports — not physical devices, not other browsers (yet).
-- Does not deploy, update or roll back websites. "Activate version" only moves the comparison reference.
-- Demo Realty is fictional. Do not present fixture results as client evidence.
+Read `docs/V3_TEST_RESULTS.md` for actual verification and `docs/CLAUDE_V3_CONTINUE.md` for the next engineering phase. Older V2 documents and screenshots are historical references, not evidence of V3 cloud operation.

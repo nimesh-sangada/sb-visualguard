@@ -1,7 +1,7 @@
-# Implementation status
+# V2 implementation status
 
-Implemented and locally verified: auth roles, project creation, fixture rendering with Chromium, background run workflow (local adapter), persistent workspace CAS, pixel comparison, DOM checks, image artifacts, review/rejection/assignment, audit, promotion, JSON report, date range control and data-derived recommendation.
-
-Implemented but cloud unverified: Netlify Functions/Background Functions, Netlify Blobs adapter, remote CDP provider connection, deployment config. Operator must configure secrets and browser service. Live site mode is disabled by default and blocked until dedicated network controls are verified. Remote browser service not included. Deployment is not performed.
-
-Future milestones: individual SSO and project membership; real cloud smoke tests; network egress validation; full-page screenshots and masking; required element rules; richer region detection; automatic retry, durable queue and cancellation; retention, archival, scheduling, email/chat integration, multi-tenant features. See original master prompt for longer-term vision.
+- Original code upgraded in place: Node CDP engine, Netlify functions and Blobs namespace retained.
+- Functional changes: full-page / viewport captures, CSS masks, device presets, URL path queries, bounded 12 captures, server-side PNG comparison with dimension handling, tile summaries, capture metadata, stricter critical asset errors, actual health probe, per-remote-capture sessions, retry incomplete captures, project edit/archival, production/UAT promotion separation, redesigned responsive UI and data-driven recommendation.
+- Local verification: unit tests, original fixture API journey, full-page fixture capture. See V2 test results for UI and HTTP navigation status.
+- Cloud verification pending: dependency install, actual function bundling and execution, Blobs service, provider credentials and authorized external-site browser capture. No Netlify deployment performed.
+- Deferred: Neon relational database, individual accounts, project membership, sitemap crawl, scheduled jobs, PDF report, retention/purge, client portal, private UAT browser worker, automatic CI release gate. JSON export remains.

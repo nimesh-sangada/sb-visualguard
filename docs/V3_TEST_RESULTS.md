@@ -1,0 +1,7 @@
+# V3 verification
+
+- `npm test`: 11/11 passed. Eight inherited tests cover PNG pixel comparison, capture limits, conditional persistence, retry, release gate, recommendations, login signature. Three additional tests cover individual accounts, project access, adding pages, bundles, scoped baseline approvals and isolation, disabled account rejection, real URL validation/large libraries, and mocked parameterized Neon adapter + binary artifact delegation. The scope approval test inserts completed test records to test authorization and promotion logic; it is not a browser capture test.
+- `npm run build`: passed JS syntax/static asset checks. This does not bundle the Netlify Functions.
+- `npm run test:smoke`: passed 27 actual local Chromium fixture captures; regression detection, recommendation, review, promotion and authorization. This ran before the final recommendation refinement and cloud error wrapper; the final 11 tests passed afterward. This is controlled demo evidence, not external website evidence.
+- No real Neon credentials, Netlify runtime, remote Chromium provider or approved live-site access were available. Neon driver installation/bundling and live SQL execution remain unverified. No V3 browser UI smoke test was performed; UI JS syntax check passed. No LevelUp acceptance claimed.
+- `npm install` and package-lock generation required on developer machine before deploying.

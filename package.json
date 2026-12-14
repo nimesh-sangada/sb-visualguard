@@ -1,34 +1,21 @@
 {
   "name": "sb-visualguard",
+  "version": "0.3.0",
   "private": true,
-  "version": "0.1.0",
-  "description": "SB VisualGuard — visual regression and responsive layout testing platform",
-  "packageManager": "pnpm@10.28.0",
+  "type": "module",
   "engines": {
-    "node": ">=22.12 <23"
+    "node": ">=22.13"
   },
   "scripts": {
-    "dev:web": "pnpm --filter @sbvg/web dev",
-    "dev:worker": "pnpm --filter @sbvg/worker dev",
-    "dev:fixtures": "pnpm --filter @sbvg/fixtures start",
-    "build": "pnpm --filter @sbvg/web build",
-    "typecheck": "pnpm -r --parallel typecheck",
-    "lint": "pnpm -r --parallel lint",
-    "test": "pnpm test:unit && pnpm test:integration",
-    "test:unit": "vitest run --project unit",
-    "test:integration": "vitest run --project integration",
-    "test:e2e": "pnpm --filter @sbvg/e2e test",
-    "db:generate": "pnpm --filter @sbvg/db generate && pnpm --filter @sbvg/db netlify-migrations",
-    "db:migrate": "pnpm --filter @sbvg/db migrate",
-    "db:seed": "pnpm --filter @sbvg/db seed",
-    "db:reset": "pnpm --filter @sbvg/db reset && pnpm --filter @sbvg/db seed",
-    "admin:create": "pnpm --filter @sbvg/db admin:create",
-    "db:netlify-migrations": "pnpm --filter @sbvg/db netlify-migrations"
+    "dev": "node --env-file-if-exists=.env local.mjs",
+    "build": "node scripts-build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:smoke": "node tests/smoke.mjs",
+    "test:navigation": "node tests/navigation.mjs",
+    "test:fullpage": "node tests/fullpage.mjs"
   },
-  "devDependencies": {
-    "@types/node": "22.20.8",
-    "tsx": "4.23.15",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7"
+  "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "@neondatabase/serverless": "^1.0.0"
   }
 }

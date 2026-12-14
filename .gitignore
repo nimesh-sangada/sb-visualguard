@@ -1,19 +1,6 @@
-node_modules/
-.next/
-dist/
-coverage/
 .env
-.env.local
-*.log
+.env.*
+!.env.example
 .data/
-test-results/
-playwright-report/
-.turbo/
-*.tsbuildinfo
-next-env.d.ts
-infra/worker.env
-.env.prod
-
-# Netlify local build output (staged blobs, bundled functions)
+node_modules/
 .netlify/
-apps/web/netlify/functions/
