@@ -1,0 +1,38 @@
+{
+  "name": "@sbvg/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "@sbvg/config": "workspace:*",
+    "@sbvg/contracts": "workspace:*",
+    "@sbvg/db": "workspace:*",
+    "@sbvg/storage": "workspace:*",
+    "@sbvg/visual-engine": "workspace:*",
+    "@sparticuz/chromium": "158.0.1",
+    "@sparticuz/chromium-min": "158.0.1",
+    "drizzle-orm": "0.45.4",
+    "playwright-core": "1.66.0"
+  },
+  "devDependencies": {
+    "@sbvg/fixtures": "workspace:*",
+    "tsx": "4.23.15"
+  },
+  "exports": {
+    ".": "./src/main.ts",
+    "./drain": "./src/drain.ts",
+    "./processor": "./src/processor.ts",
+    "./browser": "./src/browser.ts",
+    "./log": "./src/log.ts",
+    "./drive": "./src/drive.ts",
+    "./chromium-pack": "./src/chromium-pack.ts",
+    "./local-chromium": "./src/local-chromium.ts"
+  }
+}

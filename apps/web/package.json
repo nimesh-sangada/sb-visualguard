@@ -1,0 +1,44 @@
+{
+  "name": "@sbvg/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1",
+    "@netlify/blobs": "11.1.13",
+    "@netlify/database": "2.0.4",
+    "@node-rs/argon2": "2.2.2",
+    "@sbvg/config": "workspace:*",
+    "@sbvg/contracts": "workspace:*",
+    "@sbvg/db": "workspace:*",
+    "@sbvg/storage": "workspace:*",
+    "@sbvg/visual-engine": "workspace:*",
+    "@sbvg/worker": "workspace:*",
+    "@sparticuz/chromium": "158.0.1",
+    "@sparticuz/chromium-min": "158.0.1",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "pg": "8.23.1",
+    "playwright-core": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@sbvg/fixtures": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "tailwindcss": "4.3.5"
+  }
+}

@@ -1,0 +1,21 @@
+# OPTIONAL local development helper: a Postgres database on your own machine.
+# Not used on Netlify (Netlify Database is used there). If you already have Postgres 16+ installed, skip this.
+#   docker compose up -d
+name: sb-visualguard-local
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: visualguard
+      POSTGRES_PASSWORD: visualguard
+      POSTGRES_DB: visualguard
+    volumes: [pgdata:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U visualguard"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  pgdata:

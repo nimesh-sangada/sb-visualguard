@@ -1,0 +1,15 @@
+{
+  "name": "@sbvg/fixtures",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic fictional 'Demo Realty' site with baseline/candidate variants. Development and test only.",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1"
+  }
+}
