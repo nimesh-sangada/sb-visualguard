@@ -1,0 +1,1 @@
+Historical reference from the earlier product design. Not the current deployment implementation. Old prototype images are included in visuals; current screenshots are in ../screenshots. The Netlify-specific README and architecture supersede the previous stack, and the original full master prompt remains the longer-term roadmap.

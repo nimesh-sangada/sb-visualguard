@@ -1,0 +1,210 @@
+{
+  "project": "Demo Realty",
+  "run": "7f07790a-c224-4724-8592-1213c8f8ecc6",
+  "label": "Developer fix rerun",
+  "date": "2026-12-14T09:03:20.054Z",
+  "gate": "PASS",
+  "baseline": "aadd5927-1be0-4443-8cb8-6c54f4eaf5cc",
+  "results": [
+    {
+      "id": "f285e7d7-9a38-483d-a25e-dce354a73cdb",
+      "path": "/",
+      "device": {
+        "name": "Desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "95fcff8d-3f41-43f2-b68c-f8d0c308f41d",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 1296000,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "e493ade8-3ae2-41d0-8109-e1b73eb1b1b6",
+      "path": "/",
+      "device": {
+        "name": "Tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "77a023e6-c2f8-4207-95db-ff8e0b635767",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 786432,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "9db46413-c58c-4130-b6b0-4fbddb6516a7",
+      "path": "/",
+      "device": {
+        "name": "Mobile",
+        "width": 390,
+        "height": 844
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "5a83cc23-911e-4f83-bee9-a2b0b3d2adb3",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 329160,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "4c6dc754-310c-4b3d-a2bc-82c8e62d4e22",
+      "path": "/contact-us",
+      "device": {
+        "name": "Desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "72929795-1d00-48ff-ab36-dd3d2cae6a5d",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 1296000,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "54a27d9c-d4e5-455f-bdb8-3accba07dbe2",
+      "path": "/contact-us",
+      "device": {
+        "name": "Tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "6f4543d3-4351-4a7e-b019-3c31341b7730",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 786432,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "3962fed3-e6ce-400d-8fed-52729accbb24",
+      "path": "/contact-us",
+      "device": {
+        "name": "Mobile",
+        "width": 390,
+        "height": 844
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "a358a0c7-ef51-4765-abd7-5e02d52b2878",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 329160,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "27c59f7a-13e2-45fe-bfeb-da266fc68ea1",
+      "path": "/projects",
+      "device": {
+        "name": "Desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "931efac5-2250-4307-b2bd-b3b52abc55d6",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 1296000,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "b48a9601-ff0f-4ed6-9a36-1db68319c839",
+      "path": "/projects",
+      "device": {
+        "name": "Tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "258c439a-87eb-47e8-afa4-a1e2d1df208c",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 786432,
+      "bounds": null,
+      "newFindings": []
+    },
+    {
+      "id": "9579dfa1-3de7-4647-bc17-3ef46cf351ea",
+      "path": "/projects",
+      "device": {
+        "name": "Mobile",
+        "width": 390,
+        "height": 844
+      },
+      "status": "complete",
+      "review": "unchanged",
+      "findings": [],
+      "assigned": "",
+      "note": "",
+      "baseResult": "e110f732-202e-4378-b8a3-64047d7b344b",
+      "percent": 0,
+      "changedPixels": 0,
+      "totalPixels": 329160,
+      "bounds": null,
+      "newFindings": []
+    }
+  ],
+  "audit": [
+    {
+      "at": "2026-12-14T09:03:35.606Z",
+      "actor": "reviewer",
+      "action": "baseline promoted",
+      "details": "7f07790a-c224-4724-8592-1213c8f8ecc6 Fixed fixture verified; baseline promoted."
+    },
+    {
+      "at": "2026-12-14T09:03:35.586Z",
+      "actor": "reviewer",
+      "action": "run completed",
+      "details": "7f07790a-c224-4724-8592-1213c8f8ecc6"
+    },
+    {
+      "at": "2026-12-14T09:03:20.055Z",
+      "actor": "reviewer",
+      "action": "run queued",
+      "details": "7f07790a-c224-4724-8592-1213c8f8ecc6"
+    }
+  ]
+}
